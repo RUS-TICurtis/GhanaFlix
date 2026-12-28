@@ -8,8 +8,12 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
+    "dev:admin": "npm run dev --workspace=apps/admin",
     "build": "npm run build --workspace=apps/web",
+    "build:admin": "npm run build --workspace=apps/admin",
+    "build:all": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspace=apps/web",
-    "typecheck": "npm run typecheck --workspace=apps/web"
+    "typecheck": "npm run typecheck --workspace=apps/web",
+    "typecheck:admin": "npm run typecheck --workspace=apps/admin"
   }
 }

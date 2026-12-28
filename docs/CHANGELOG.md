@@ -15,3 +15,15 @@
   - `/tgmdb` — TGMDB African Entertainment Database Home & Search
   - `/tgmdb/people/[slug]` — TGMDB Person/Actor Profile with filterable filmography
 - Verified clean `npm run typecheck` and `npm run build` (zero errors).
+
+## 2026-12-28 — Admin & Studio Moderation Portal (`apps/admin`)
+- Added `@ghanaflix/admin` workspace (Next.js 15 App Router, port `3001`) using the **GhanaFlix Cinema Dark** design system.
+- Built persistent sidebar navigation (`AdminSidebar.tsx`) and 6 admin routes:
+  - `/` — Movie Publishing & Territory Rights Queue (KPI cards, filters, interactive Approve/Reject/Preview actions)
+  - `/studios` — Production Companies & Distributors verification queue
+  - `/rights` — Territory Rights & Release Windows overview
+  - `/tgmdb` — TGMDB Community Submissions moderation queue
+  - `/creators` — Creator Moderation & per-account `creator_uploads_enabled` toggles
+  - `/api-keys` — TGMDB Public API Keys management (scoped keys, rate limits, revoke/restore)
+- Added `dev:admin`, `build:admin`, `build:all`, and `typecheck:admin` scripts to root `package.json`.
+- Verified clean `npm run typecheck:admin` and `npm run build:admin` (zero errors).
