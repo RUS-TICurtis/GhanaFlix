@@ -1,0 +1,17 @@
+# GhanaFlix Changelog
+
+## 2026-12-28 — Phase 1 Web Frontend (`apps/web`)
+- Scaffolded npm workspaces monorepo (`package.json`, `packages/shared`, `apps/web`).
+- Added shared domain TypeScript contracts in `packages/shared/src/index.ts`.
+- Implemented **GhanaFlix Cinema Dark** design system tokens (`globals.css`, Outfit + Inter Google Fonts in `layout.tsx`).
+- Built all 9 core web routes matching the Stitch designs:
+  - `/` — Home Streaming Hub (Hero Billboard + poster rails)
+  - `/auth` — Sign In / Create Account + Studio Partner link
+  - `/profiles` — Netflix-style Profile Selector
+  - `/movies/[slug]` — Movie Detail with Cast (TGMDB), Trailers, Similar, and Rights tabs
+  - `/watch/[slug]` — Adaptive Video Player with TGMDB X-Ray drawer & HLS Quality Selector (`Auto`–`144p`)
+  - `/downloads` — Web PWA Offline Downloads, storage meter, Watchlist & History
+  - `/creators` — TikTok-style 9:16 Vertical Creator Feed with linked movies
+  - `/tgmdb` — TGMDB African Entertainment Database Home & Search
+  - `/tgmdb/people/[slug]` — TGMDB Person/Actor Profile with filterable filmography
+- Verified clean `npm run typecheck` and `npm run build` (zero errors).
