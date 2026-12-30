@@ -27,3 +27,18 @@
   - `/api-keys` — TGMDB Public API Keys management (scoped keys, rate limits, revoke/restore)
 - Added `dev:admin`, `build:admin`, `build:all`, and `typecheck:admin` scripts to root `package.json`.
 - Verified clean `npm run typecheck:admin` and `npm run build:admin` (zero errors).
+
+## 2026-12-30 — Backend API & Database Layer (`apps/api` + `packages/db`)
+- Added `docker/docker-compose.yml` (PostgreSQL 16 Alpine with healthcheck and persistent volume) and `.env.example`.
+- Created `@ghanaflix/db` with Drizzle ORM multi-schema PostgreSQL definitions:
+  - `auth`: `users`, `devices`, `refresh_tokens`, `organizations`, `organization_members`, `api_keys`
+  - `tgmdb`: `titles`, `people`, `credits`, `companies`, `title_companies`, `genres`, `title_genres`, `submissions`
+  - `ghanaflix`: `catalog_items`, `media_assets`, `territory_rights`, `entitlements`, `offline_leases`, `creator_posts`, `creator_engagements`, `watch_history`
+- Created `@ghanaflix/api` NestJS modular monolith (`api/v1` global prefix, Swagger/OpenAPI at `/api/v1/docs`):
+  - `HealthModule` (`GET /api/v1/health`)
+  - `AuthModule` (Node built-in `scrypt` password hashing, HMAC-SHA256 JWT + rotating refresh tokens, `JwtAuthGuard`, `TgmdbApiKeyGuard`)
+  - `TgmdbModule` (hybrid-isolated public API for titles, people, and search)
+  - `MediaModule` (provider-agnostic `MediaProvider` interface with `LocalFfmpegR2Provider` and `YouTubeEmbedProvider`)
+  - `StreamingModule` (catalog + territory-aware playback authorization)
+- Added `dev:api`, `build:api`, `typecheck:api`, `typecheck:db`, `db:generate`, and `db:push` scripts to root `package.json`.
+- Verified clean `typecheck:db`, `typecheck:api`, and `build:api` (zero errors).

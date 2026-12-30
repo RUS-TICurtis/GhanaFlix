@@ -9,11 +9,17 @@
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
     "dev:admin": "npm run dev --workspace=apps/admin",
+    "dev:api": "npm run start:dev --workspace=apps/api",
     "build": "npm run build --workspace=apps/web",
     "build:admin": "npm run build --workspace=apps/admin",
+    "build:api": "npm run build --workspace=apps/api",
     "build:all": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspace=apps/web",
     "typecheck": "npm run typecheck --workspace=apps/web",
-    "typecheck:admin": "npm run typecheck --workspace=apps/admin"
+    "typecheck:admin": "npm run typecheck --workspace=apps/admin",
+    "typecheck:api": "npm run typecheck --workspace=apps/api",
+    "typecheck:db": "npm run typecheck --workspace=packages/db",
+    "db:generate": "npm run db:generate --workspace=packages/db",
+    "db:push": "npm run db:push --workspace=packages/db"
   }
 }
